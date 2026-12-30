@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "2026.12.1",
+  "disclosureText": "Independent Amazon WorkMail shutdown cost calculator, read-only live DNS auditor & safe imapsync command generator. We may earn a partner commission when you sign up through affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated 3-year total cost.",
+  "instructionsForOwner": "Replace placeholder partner URLs below with approved PartnerStack Fastmail (20% for 24 months), Proton Business, and Zoho Mail affiliate links, then run npm run build.",
+  "links": {
+    "fastmail": {
+      "ctaLabel": "Explore Fastmail Business",
+      "url": "https://www.fastmail.com/pricing/business/?ref=mailmigrate",
+      "network": "Fastmail PartnerStack (20% recurring for 24 months)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "zoho-mail": {
+      "ctaLabel": "Explore Zoho Mail ($1–$4/user)",
+      "url": "https://www.zoho.com/mail/zohomail-pricing.html?ref=mailmigrate",
+      "network": "Zoho Affiliate (15%-20% 12m recurring)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "proton-business": {
+      "ctaLabel": "Explore Proton Business",
+      "url": "https://proton.me/business/plans?ref=mailmigrate",
+      "network": "Proton Partner (18%-30% rev share)",
+      "isSponsored": true,
+      "isPlaceholder": true
+    },
+    "google-workspace": {
+      "ctaLabel": "Compare Google Workspace",
+      "url": "https://workspace.google.com/pricing",
+      "network": "Direct",
+      "isSponsored": false,
+      "isPlaceholder": false
+    },
+    "microsoft-365": {
+      "ctaLabel": "Compare Microsoft 365",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products",
+      "network": "Direct",
+      "isSponsored": false,
+      "isPlaceholder": false
+    }
+  }
+}

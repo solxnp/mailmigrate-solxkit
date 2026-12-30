@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://cloudflare-dns.com https://dns.google; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Methodology &amp; Verified Official Sources | MailMigrate</title>
+  <meta name="description" content="Pricing tier matching rules, read-only DNS-over-HTTPS methodology, and official email provider links.">
+  <link rel="canonical" href="https://mailmigrate.solxkit.com/methodology.html">
+  <meta property="og:title" content="Methodology &amp; Verified Official Sources | MailMigrate">
+  <meta property="og:description" content="Pricing tier matching rules, read-only DNS-over-HTTPS methodology, and official email provider links.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mailmigrate.solxkit.com/methodology.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Amazon WorkMail officially reaches End of Support on March 31, 2027 (console &amp; mailboxes permanently deleted). Compare 3-year costs, audit live MX/SPF/DMARC &amp; generate zero-password imapsync commands below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="./assets/favicon.svg" alt="MailMigrate" width="26" height="26">
+        <span>MailMigrate</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./#calculator">3-Year Cost Calculator</a>
+        <a href="./#dns-auditor">Live DNS Auditor</a>
+        <a href="./#imapsync">imapsync Generator</a>
+        <a href="./#guides">Migration Guides</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <span class="eyebrow">Methodology &amp; Sources &middot; Verified 2026-12-30</span>
+    <h1>Pricing Methodology, DNS Checks &amp; Official References</h1>
+    <p class="hero-sub">How MailMigrate matches per-mailbox storage tiers, checks live public DNS records safely, and builds zero-password imapsync cutover plans.</p>
+  </section>
+  <section class="card">
+    <h2>Cost &amp; Storage Matching Rules</h2>
+    <ul>
+      <li><strong>Legacy Baseline:</strong> Amazon WorkMail is modeled at its standard public rate of $4.00/user/month with 50 GB mailbox capacity.</li>
+      <li><strong>Automatic Storage Tier Selection:</strong> For each provider, MailMigrate selects the lowest-cost business tier supporting custom domains whose mail storage meets or exceeds your entered per-seat GB requirement (skipping webmail-only plans such as Fastmail Basic $3). If your entered GB exceeds a provider's top standard mailbox tier, MailMigrate selects the cheapest tier at that provider's maximum mailbox storage and flags the add-on requirement transparently.</li>
+      <li><strong>Annual-Only Billing:</strong> Zoho Mail paid plans are billed annually only; selecting monthly billing displays Zoho's effective annual rate with an explicit annual-billing badge.</li>
+      <li><strong>Read-Only DNS Checks:</strong> Uses browser-direct DNS-over-HTTPS (Cloudflare DoH with Google DoH fallback) solely to read public MX, TXT (SPF), and _dmarc records.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Verified Official Pricing Sources (2026-12-30)</h2>
+    <ul>
+      <li><strong>Amazon WorkMail End of Support:</strong> <a href="https://aws.amazon.com/workmail/" target="_blank" rel="noopener noreferrer">https://aws.amazon.com/workmail/</a></li>
+      <li><strong>Fastmail Business:</strong> <a href="https://www.fastmail.com/pricing/business/" target="_blank" rel="noopener noreferrer">https://www.fastmail.com/pricing/business/</a> (verified 2026-12-30)</li><li><strong>Zoho Mail:</strong> <a href="https://www.zoho.com/mail/zohomail-pricing.html" target="_blank" rel="noopener noreferrer">https://www.zoho.com/mail/zohomail-pricing.html</a> (verified 2026-12-30)</li><li><strong>Proton Mail for Business:</strong> <a href="https://proton.me/business/plans" target="_blank" rel="noopener noreferrer">https://proton.me/business/plans</a> (verified 2026-12-30)</li><li><strong>Google Workspace:</strong> <a href="https://workspace.google.com/pricing" target="_blank" rel="noopener noreferrer">https://workspace.google.com/pricing</a> (verified 2026-12-30)</li><li><strong>Microsoft 365 Business:</strong> <a href="https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products</a> (verified 2026-12-30)</li>
+    </ul>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MailMigrate</strong> by SolxKit &middot; Independent Amazon WorkMail Shutdown Toolkit &middot; Pricing verified 2026-12-30
+      </div>
+      <div class="footer-links">
+        <a href="./">Toolkit Hub</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">FTC Disclosure &amp; Privacy</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a81bf0c6f8843b5af100f5c91f4832d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

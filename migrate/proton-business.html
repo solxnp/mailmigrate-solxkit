@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://cloudflare-dns.com https://dns.google; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Migrate Amazon WorkMail to Proton Mail for Business (2027) — Cost, DNS &amp; imapsync | MailMigrate</title>
+  <meta name="description" content="Compare 3-year costs, check MX/SPF/DMARC cutover risks, and migrate Amazon WorkMail mailboxes to Proton Mail for Business before March 31, 2027.">
+  <link rel="canonical" href="https://mailmigrate.solxkit.com/migrate/proton-business.html">
+  <meta property="og:title" content="Migrate Amazon WorkMail to Proton Mail for Business (2027) — Cost, DNS &amp; imapsync | MailMigrate">
+  <meta property="og:description" content="Compare 3-year costs, check MX/SPF/DMARC cutover risks, and migrate Amazon WorkMail mailboxes to Proton Mail for Business before March 31, 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mailmigrate.solxkit.com/migrate/proton-business.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Amazon WorkMail officially reaches End of Support on March 31, 2027 (console &amp; mailboxes permanently deleted). Compare 3-year costs, audit live MX/SPF/DMARC &amp; generate zero-password imapsync commands below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/favicon.svg" alt="MailMigrate" width="26" height="26">
+        <span>MailMigrate</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../#calculator">3-Year Cost Calculator</a>
+        <a href="../#dns-auditor">Live DNS Auditor</a>
+        <a href="../#imapsync">imapsync Generator</a>
+        <a href="../#guides">Migration Guides</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+  <section class="hero">
+    <span class="eyebrow">WorkMail Migration Playbook &middot; Verified 2026-12-30</span>
+    <h1>Migrate Amazon WorkMail to Proton Mail for Business (2027 Guide)</h1>
+    <p class="hero-sub">Swiss-jurisdiction, zero-access encrypted business email for privacy-first organizations. Legal, security, healthcare, and privacy-sensitive teams requiring Swiss jurisdiction and end-to-end zero-access encryption.</p>
+    <div class="action-row hero-actions">
+      <a class="btn btn-primary" href="https://proton.me/business/plans?ref=mailmigrate" target="_blank" rel="noopener noreferrer sponsored">Explore Proton Business</a>
+      <a class="btn btn-secondary" href="https://proton.me/business/plans" target="_blank" rel="noopener noreferrer">Official Pricing Page</a>
+    </div>
+    <div class="disclosure-bar">Independent Amazon WorkMail shutdown cost calculator, read-only live DNS auditor &amp; safe imapsync command generator. We may earn a partner commission when you sign up through affiliate links on this site, at no extra cost to you. Rankings are sorted strictly by calculated 3-year total cost.</div>
+  </section>
+  <section class="card">
+    <h2>Key Migration Caveats &amp; DNS Target for Proton Mail for Business</h2>
+    <ul>
+      <li>Direct server-to-server IMAP is disabled for encryption reasons — use Proton Easy Switch (built-in IMAP importer) or local Proton Mail Bridge.</li><li>Matching WorkMail&#39;s 50 GB mailbox quota requires Mail Professional ($9.99/user annual), not Mail Essentials (15 GB).</li>
+      <li><strong>Target MX:</strong> <code>10 mail.protonmail.ch., 20 mailsec.protonmail.ch.</code></li>
+      <li><strong>Target SPF include:</strong> <code>include:_spf.protonmail.ch</code></li>
+      <li><strong>IMAP Server:</strong> <code>127.0.0.1 (via Proton Mail Bridge):1143</code></li>
+    </ul>
+  </section>
+  
+  <div id="mailmigrate-app" data-base=".." data-compare="" data-provider="proton-business">
+    <section id="calculator" class="card">
+      <h2>1. Multi-Seat Amazon WorkMail Migration 1-Year &amp; 3-Year Cost Calculator</h2>
+      <p class="card-lead">Amazon WorkMail charged $4/user/month for 50 GB mailboxes. Enter your seat count and actual mailbox size to spot hidden tier jumps (like Google Workspace Starter capping at 30 GB or Fastmail Basic excluding custom domains).</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="seatsInput">Mailbox Seats (1–2,000)</label>
+          <input type="number" id="seatsInput" min="1" max="2000" value="25">
+        </div>
+        <div class="field">
+          <label for="storageInput">Average Storage Needed per Mailbox (GB)</label>
+          <input type="number" id="storageInput" min="1" max="500" value="35">
+        </div>
+        <div class="field">
+          <label for="billingSelect">Billing Cycle</label>
+          <select id="billingSelect">
+            <option value="annual">Annual Commitment (lowest rate)</option>
+            <option value="monthly">Month-to-Month Flexible</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="officeSuiteCheck"> Flag if full Docs/Office Suite is missing</label>
+        <label><input type="checkbox" id="e2eeCheck"> Flag if zero-access Swiss E2EE is missing</label>
+      </div>
+      <div id="calcSummaryBanner" class="summary-banner" aria-live="polite">Calculating multi-seat 3-year costs...</div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Email Provider &amp; Matched Plan</th>
+              <th>Storage &amp; Migration Notes</th>
+              <th>1-Year Cost</th>
+              <th>3-Year Cost (vs $4 WorkMail)</th>
+              <th>Next Step</th>
+            </tr>
+          </thead>
+          <tbody id="calcTableBody"></tbody>
+        </table>
+      </div>
+      <p class="small-note">Pricing verified 2026-12-30. Rankings sort strictly by lowest 3-year total cost.</p>
+    </section>
+
+    <section id="dns-auditor" class="card">
+      <h2>2. Read-Only Live DNS Cutover Auditor (MX, SPF, DMARC &amp; TTL)</h2>
+      <p class="card-lead">Inspects your domain's public DNS records straight from your browser via Cloudflare/Google DNS-over-HTTPS — zero passwords, zero AWS credentials, zero backend storage.</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="dnsDomainInput">Corporate Domain (e.g. yourcompany.com)</label>
+          <input type="text" id="dnsDomainInput" placeholder="yourcompany.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="dnsTargetSelect">Target Replacement Email Host</label>
+          <select id="dnsTargetSelect">
+            <option value="fastmail">Fastmail Business</option>
+            <option value="zoho-mail">Zoho Mail</option>
+            <option value="proton-business">Proton Business</option>
+            <option value="google-workspace">Google Workspace</option>
+            <option value="microsoft-365">Microsoft 365</option>
+          </select>
+        </div>
+      </div>
+      <div class="action-row">
+        <button type="button" id="runDnsAuditBtn" class="btn btn-primary btn-sm">Run Read-Only DNS Audit</button>
+        <button type="button" id="demoDnsAuditBtn" class="btn btn-secondary btn-sm">Simulate WorkMail Domain (Offline Demo)</button>
+      </div>
+      <div id="dnsErrorMsg" class="error-msg hidden" role="alert"></div>
+      <div id="dnsResultBox" class="hidden">
+        <ul id="dnsFindingsList" class="finding-list"></ul>
+        <div class="action-row">
+          <button type="button" id="copyDnsChecklistBtn" class="btn btn-secondary btn-sm">Copy Cutover DNS Checklist</button>
+        </div>
+        <pre id="dnsCutoverPre" class="code-block"></pre>
+      </div>
+    </section>
+
+    <section id="imapsync" class="card">
+      <h2>3. Zero-Password <code>imapsync</code> Cutover Command &amp; Batch CSV Generator</h2>
+      <p class="card-lead">Generates shell-escaped dry-run and incremental <code>imapsync</code> commands referencing local <code>--passfile</code> or OAuth2 token files. Never enter mailbox passwords into any web tool.</p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="wmRegionSelect">Current Amazon WorkMail AWS Region</label>
+          <select id="wmRegionSelect">
+            <option value="us-east-1">US East (N. Virginia — us-east-1)</option>
+            <option value="us-west-2">US West (Oregon — us-west-2)</option>
+            <option value="eu-west-1">Europe (Ireland — eu-west-1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="syncTargetSelect">Destination Email Host</label>
+          <select id="syncTargetSelect">
+            <option value="fastmail">Fastmail Business (imap.fastmail.com)</option>
+            <option value="zoho-mail">Zoho Mail (imappro.zoho.com)</option>
+            <option value="google-workspace">Google Workspace (imap.gmail.com)</option>
+            <option value="microsoft-365">Microsoft 365 (Exchange Online)</option>
+            <option value="proton-business">Proton Business (Easy Switch / Bridge)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mailboxListInput">Mailbox Addresses to Migrate (one per line — never include passwords)</label>
+        <textarea id="mailboxListInput" rows="3" placeholder="founder@yourcompany.com&#10;ops@yourcompany.com&#10;billing@yourcompany.com"></textarea>
+      </div>
+      <div id="imapsyncWarnMsg" class="warn-msg hidden" role="status"></div>
+      <div class="action-row">
+        <button type="button" id="copySyncCmdBtn" class="btn btn-primary btn-sm">Copy imapsync Commands</button>
+        <button type="button" id="downloadBatchCsvBtn" class="btn btn-secondary btn-sm">Download Batch Mapping CSV</button>
+      </div>
+      <pre id="imapsyncCmdPre" class="code-block"></pre>
+    </section>
+  </div>
+  
+  
+  <section id="guides" class="card">
+    <h2>Amazon WorkMail Migration Playbooks &amp; Cost Comparisons</h2>
+    <p class="card-lead">Each guide includes the live multi-seat 3-year calculator, read-only DNS auditor, and zero-password imapsync generator.</p>
+    <div class="guide-grid">
+      
+    <a class="guide-card" href="../migrate/fastmail.html">
+      <h3>Migrate Amazon WorkMail → Fastmail</h3>
+      <p>Fast, ad-free business email with 50 GB–100 GB mail storage, native IMAP migration &amp; masked emails</p>
+    </a>
+    <a class="guide-card" href="../migrate/zoho-mail.html">
+      <h3>Migrate Amazon WorkMail → Zoho Mail</h3>
+      <p>AWS-referenced budget business email starting at $1/user/mo (5 GB) or $4/user/mo (50 GB Premium)</p>
+    </a>
+    <a class="guide-card" href="../migrate/proton-business.html">
+      <h3>Migrate Amazon WorkMail → Proton Business</h3>
+      <p>Swiss-jurisdiction, zero-access encrypted business email for privacy-first organizations</p>
+    </a>
+    <a class="guide-card" href="../migrate/google-workspace.html">
+      <h3>Migrate Amazon WorkMail → Google Workspace</h3>
+      <p>Enterprise Gmail, Drive, Meet &amp; Calendar suite with pooled cloud storage and Gemini</p>
+    </a>
+    <a class="guide-card" href="../migrate/microsoft-365.html">
+      <h3>Migrate Amazon WorkMail → Microsoft 365</h3>
+      <p>50 GB Exchange Online mailboxes paired with Teams, OneDrive, and optional desktop Office apps</p>
+    </a>
+      
+    <a class="guide-card" href="../compare/fastmail-vs-zoho-mail.html">
+      <h3>Fastmail vs Zoho Mail (2027): Best Budget Amazon WorkMail Alternative</h3>
+      <p>Compare 3-year multi-seat costs, 50 GB storage limits, annual-only traps, and IMAP migration workflows between Fastmail Business and Zoho Mail.</p>
+    </a>
+    <a class="guide-card" href="../compare/fastmail-vs-google-workspace.html">
+      <h3>Fastmail vs Google Workspace (2027): Avoiding the 30 GB WorkMail Migration Price Jump</h3>
+      <p>Moving 50 GB Amazon WorkMail seats to Google Workspace triggers Business Standard ($14/user). Compare 3-year TCO against Fastmail Standard ($5/user).</p>
+    </a>
+    <a class="guide-card" href="../compare/zoho-mail-vs-proton-business.html">
+      <h3>Zoho Mail vs Proton Business (2027): Cost vs Swiss Zero-Access Encryption</h3>
+      <p>Compare Zoho Mail Premium ($4/user 50 GB) against Proton Mail Business (zero-access E2EE) for teams leaving Amazon WorkMail before March 31, 2027.</p>
+    </a>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MailMigrate</strong> by SolxKit &middot; Independent Amazon WorkMail Shutdown Toolkit &middot; Pricing verified 2026-12-30
+      </div>
+      <div class="footer-links">
+        <a href="../">Toolkit Hub</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">FTC Disclosure &amp; Privacy</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a81bf0c6f8843b5af100f5c91f4832d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

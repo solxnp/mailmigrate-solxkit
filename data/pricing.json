@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "2026.12.1",
+  "siteName": "MailMigrate",
+  "siteUrl": "https://mailmigrate.solxkit.com",
+  "lastVerified": "2026-12-30",
+  "shutdownDate": "2027-03-31",
+  "newSignupsClosedDate": "2026-04-30",
+  "baseline": {
+    "id": "amazon-workmail",
+    "name": "Amazon WorkMail (Shutting Down)",
+    "pricePerSeatMonthlyUsd": 4.0,
+    "storagePerSeatGb": 50,
+    "notes": "Stopped accepting new customers April 30, 2026. Service, console, and mailbox access permanently end March 31, 2027."
+  },
+  "providers": {
+    "fastmail": {
+      "id": "fastmail",
+      "name": "Fastmail Business",
+      "shortName": "Fastmail",
+      "tagline": "Fast, ad-free business email with 50 GB–100 GB mail storage, native IMAP migration & masked emails",
+      "officialPricingUrl": "https://www.fastmail.com/pricing/business/",
+      "lastVerified": "2026-12-30",
+      "supportsNativeImap": true,
+      "includesOfficeSuite": false,
+      "e2eeFocused": false,
+      "imapHost": "imap.fastmail.com",
+      "imapPort": 993,
+      "targetMx": ["10 in1-smtp.messagingengine.com.", "20 in2-smtp.messagingengine.com."],
+      "targetSpf": "include:spf.messagingengine.com",
+      "tiers": [
+        {
+          "name": "Standard",
+          "annualMonthlyUsd": 5.0,
+          "monthlyUsd": 6.0,
+          "mailStorageGb": 50,
+          "notes": "50 GB mail + 10 GB files, custom domains, IMAP/SMTP/JMAP (Basic $3 excludes custom domains & IMAP)"
+        },
+        {
+          "name": "Professional",
+          "annualMonthlyUsd": 9.0,
+          "monthlyUsd": 10.0,
+          "mailStorageGb": 100,
+          "notes": "100 GB mail + 50 GB files + email retention archive"
+        }
+      ],
+      "bestFor": "Engineering & SMB teams moving off $4 WorkMail who want a fast, reliable, ad-free 50 GB mailbox without paying $14/seat for bloated office suites.",
+      "migrationCaveats": [
+        "Skip Fastmail Basic ($3/user) — it does NOT support custom domains or IMAP/third-party clients.",
+        "Fastmail Standard ($5/user annual) matches WorkMail's 50 GB mailbox quota with built-in IMAP import.",
+        "Supports per-user plan mixing if only executives need 100 GB Professional retention archives."
+      ]
+    },
+    "zoho-mail": {
+      "id": "zoho-mail",
+      "name": "Zoho Mail",
+      "shortName": "Zoho Mail",
+      "tagline": "AWS-referenced budget business email starting at $1/user/mo (5 GB) or $4/user/mo (50 GB Premium)",
+      "officialPricingUrl": "https://www.zoho.com/mail/zohomail-pricing.html",
+      "lastVerified": "2026-12-30",
+      "supportsNativeImap": true,
+      "includesOfficeSuite": false,
+      "e2eeFocused": false,
+      "imapHost": "imappro.zoho.com",
+      "imapPort": 993,
+      "targetMx": ["10 mx.zoho.com.", "20 mx2.zoho.com.", "50 mx3.zoho.com."],
+      "targetSpf": "include:zoho.com",
+      "annualOnly": true,
+      "tiers": [
+        {
+          "name": "Mail Lite (5 GB)",
+          "annualMonthlyUsd": 1.0,
+          "monthlyUsd": 1.0,
+          "mailStorageGb": 5,
+          "notes": "5 GB/user, billed annually only"
+        },
+        {
+          "name": "Mail Lite (10 GB)",
+          "annualMonthlyUsd": 1.25,
+          "monthlyUsd": 1.25,
+          "mailStorageGb": 10,
+          "notes": "10 GB/user, billed annually only"
+        },
+        {
+          "name": "Mail Premium (50 GB)",
+          "annualMonthlyUsd": 4.0,
+          "monthlyUsd": 4.0,
+          "mailStorageGb": 50,
+          "notes": "50 GB mail + 50 GB retention/eDiscovery + S/MIME, billed annually only"
+        }
+      ],
+      "bestFor": "Cost-sensitive SMBs wanting to match WorkMail's exact $4/user/mo 50 GB price point (or cut costs to $1–$1.25 for light mailboxes).",
+      "migrationCaveats": [
+        "All Zoho Mail paid tiers are billed annually only (no month-to-month billing).",
+        "If mailboxes exceed 50 GB, you must purchase organization Storage Add-on blocks.",
+        "Confirm your Zoho data center region (US `.com`, EU `.eu`, IN `.in`) before setting MX and IMAP hosts."
+      ]
+    },
+    "proton-business": {
+      "id": "proton-business",
+      "name": "Proton Mail for Business",
+      "shortName": "Proton Business",
+      "tagline": "Swiss-jurisdiction, zero-access encrypted business email for privacy-first organizations",
+      "officialPricingUrl": "https://proton.me/business/plans",
+      "lastVerified": "2026-12-30",
+      "supportsNativeImap": false,
+      "includesOfficeSuite": false,
+      "e2eeFocused": true,
+      "imapHost": "127.0.0.1 (via Proton Mail Bridge)",
+      "imapPort": 1143,
+      "targetMx": ["10 mail.protonmail.ch.", "20 mailsec.protonmail.ch."],
+      "targetSpf": "include:_spf.protonmail.ch",
+      "tiers": [
+        {
+          "name": "Mail Essentials (15 GB)",
+          "annualMonthlyUsd": 6.99,
+          "monthlyUsd": 7.99,
+          "mailStorageGb": 15,
+          "notes": "15 GB/user, up to 3 custom domains"
+        },
+        {
+          "name": "Mail Professional (50 GB)",
+          "annualMonthlyUsd": 9.99,
+          "monthlyUsd": 10.99,
+          "mailStorageGb": 50,
+          "notes": "50 GB/user, up to 10 custom domains, catch-all"
+        },
+        {
+          "name": "Business Suite (500 GB)",
+          "annualMonthlyUsd": 12.99,
+          "monthlyUsd": 14.99,
+          "mailStorageGb": 500,
+          "notes": "500 GB/user + Proton Drive, VPN & Pass"
+        }
+      ],
+      "bestFor": "Legal, security, healthcare, and privacy-sensitive teams requiring Swiss jurisdiction and end-to-end zero-access encryption.",
+      "migrationCaveats": [
+        "Direct server-to-server IMAP is disabled for encryption reasons — use Proton Easy Switch (built-in IMAP importer) or local Proton Mail Bridge.",
+        "Matching WorkMail's 50 GB mailbox quota requires Mail Professional ($9.99/user annual), not Mail Essentials (15 GB)."
+      ]
+    },
+    "google-workspace": {
+      "id": "google-workspace",
+      "name": "Google Workspace",
+      "shortName": "Google Workspace",
+      "tagline": "Enterprise Gmail, Drive, Meet & Calendar suite with pooled cloud storage and Gemini",
+      "officialPricingUrl": "https://workspace.google.com/pricing",
+      "lastVerified": "2026-12-30",
+      "supportsNativeImap": true,
+      "includesOfficeSuite": true,
+      "e2eeFocused": false,
+      "imapHost": "imap.gmail.com",
+      "imapPort": 993,
+      "targetMx": ["1 smtp.google.com."],
+      "targetSpf": "include:_spf.google.com",
+      "tiers": [
+        {
+          "name": "Business Starter (30 GB)",
+          "annualMonthlyUsd": 7.0,
+          "monthlyUsd": 8.4,
+          "mailStorageGb": 30,
+          "notes": "30 GB pooled storage per user + Gmail, Meet, Drive"
+        },
+        {
+          "name": "Business Standard (2 TB)",
+          "annualMonthlyUsd": 14.0,
+          "monthlyUsd": 16.8,
+          "mailStorageGb": 2000,
+          "notes": "2 TB pooled storage per user + meeting recordings & shared drives"
+        }
+      ],
+      "bestFor": "Teams already collaborating in Google Docs/Drive who want unified SSO, pooled storage, and Gmail deliverability.",
+      "migrationCaveats": [
+        "Business Starter only includes 30 GB pooled storage — teams using 35–50 GB in WorkMail get forced onto $14/user Business Standard (+250% jump vs $4 WorkMail).",
+        "Use Google Workspace Data Migration Service (Admin Console) or OAuth-enabled imapsync (app passwords required if not using OAuth)."
+      ]
+    },
+    "microsoft-365": {
+      "id": "microsoft-365",
+      "name": "Microsoft 365 Business",
+      "shortName": "Microsoft 365",
+      "tagline": "50 GB Exchange Online mailboxes paired with Teams, OneDrive, and optional desktop Office apps",
+      "officialPricingUrl": "https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products",
+      "lastVerified": "2026-12-30",
+      "supportsNativeImap": true,
+      "includesOfficeSuite": true,
+      "e2eeFocused": false,
+      "imapHost": "outlook.office365.com",
+      "imapPort": 993,
+      "targetMx": ["0 <domain-token>.mail.protection.outlook.com."],
+      "targetSpf": "include:spf.protection.outlook.com",
+      "tiers": [
+        {
+          "name": "Business Basic (50 GB)",
+          "annualMonthlyUsd": 7.0,
+          "monthlyUsd": 8.4,
+          "mailStorageGb": 50,
+          "notes": "50 GB Exchange mailbox + web/mobile Office + Teams & 1 TB OneDrive"
+        },
+        {
+          "name": "Business Standard (50 GB + Desktop)",
+          "annualMonthlyUsd": 14.0,
+          "monthlyUsd": 16.8,
+          "mailStorageGb": 50,
+          "notes": "50 GB Exchange mailbox + Desktop Outlook/Word/Excel + Teams"
+        }
+      ],
+      "bestFor": "Organizations heavily reliant on Outlook ActiveSync, Exchange shared mailboxes, and Windows/Office desktop apps.",
+      "migrationCaveats": [
+        "Microsoft Exchange Online disables basic IMAP password auth by default — use Exchange Admin Center IMAP migration batch or OAuth2.",
+        "Annual pricing reflects 2026 Microsoft 365 business rates ($7 Basic / $14 Standard; 'No Teams' bundles available in select regions)."
+      ]
+    }
+  }
+}
